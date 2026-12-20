@@ -53,6 +53,23 @@ for (const u of units) {
   })
 }
 
+// Characters the reference API lacks (e.g. Anna, v1.2.0), kept by hand in src/data/manual-characters.json.
+// An entry is ignored once the API has the character.
+const manualCharacters = JSON.parse(await readFile('src/data/manual-characters.json', 'utf8')).filter((m) => !characters.some((c) => c.id === m.id))
+for (const m of manualCharacters) {
+  characters.push({
+    id: m.id,
+    name: m.name,
+    portrait: m.portrait,
+    personalSkill: addSkill(m.personalSkill),
+    uniqueSkills: m.uniqueSkills.map(addSkill),
+    whiteSpells: m.whiteSpells,
+    blackSpells: m.blackSpells,
+    arts: Object.fromEntries(ART_PROFS.map((p) => [p, m.arts[p] ?? {}])),
+    recruitment: { ...recruitmentOverrides[m.id] },
+  })
+}
+
 await writeFile('src/data/characters.json', JSON.stringify(characters, null, 2) + '\n')
 await writeFile('src/data/skills.json', JSON.stringify(skills, null, 2) + '\n')
 
@@ -96,7 +113,7 @@ await writeFile('src/data/arts.json', JSON.stringify({ arts, skillNames }, null,
 const paralogues = db.paralogues.map((p) => ({ id: p.id, name: p.name, windows: p.windows }))
 await writeFile('src/data/paralogues.json', JSON.stringify(paralogues, null, 2) + '\n')
 // Growth rates: units have absolute percentages, classes have signed modifiers (+ optional level tiers).
-const growthUnits = units.map((u) => ({ id: slug(u.name), growths: u.growths }))
+const growthUnits = [...units.map((u) => ({ id: slug(u.name), growths: u.growths })), ...manualCharacters.map((m) => ({ id: m.id, growths: m.growths }))]
 const growthClasses = db.classes
   .filter((c) => c.growthMods || c.growthTiers)
   .map((c) => ({
@@ -137,11 +154,12 @@ const baseStats = sheetRows.map((r) => ({
   beginner: col(r, 'Beginner'),
   specialty: col(r, 'Specialty'),
 }))
+baseStats.push(...manualCharacters.filter((m) => !baseStats.some((b) => b.id === m.id)).map((m) => ({ id: m.id, level1: m.level1, beginner: m.beginner, specialty: m.specialty })))
 const knownIds = new Set(characters.map((c) => c.id))
 const unmatched = baseStats.filter((b) => !knownIds.has(b.id)).map((b) => b.id)
 if (unmatched.length) console.warn('base stats: unmatched characters:', unmatched.join(', '))
 const classNames = new Set(db.classes.map((c) => c.name))
-const badClasses = baseStats.flatMap((b) => [b.beginner, b.specialty]).filter((n) => !classNames.has(n))
+const badClasses = baseStats.flatMap((b) => [b.beginner, b.specialty]).filter((n) => n && !classNames.has(n))
 if (badClasses.length) console.warn('base stats: unknown classes:', [...new Set(badClasses)].join(', '))
 await writeFile('src/data/base-stats.json', JSON.stringify(baseStats, null, 2) + '\n')
 // Mounts and battalions: kept as in the reference (effects/locations are translated in src/i18n).

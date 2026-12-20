@@ -163,5 +163,6 @@
   "headlong-rush": "Se a unidade atacar primeiro, concede AS+3 e Hit+10 durante o combate.",
   "steady-hands": "Se o inimigo atacar primeiro, concede AS+3 e Avo+10 à unidade durante o combate.",
   "python-technique": "Ao usar uma combat art de gauntlet, a unidade realiza um ataque consecutivo independentemente da AS durante o combate. Chance de ativação = 15%.",
-  "spirit-of-silver": "Após o combate, concede Def+1 à unidade até o fim do mapa (máx. +10). Chance de ativação = Def."
+  "spirit-of-silver": "Após o combate, concede Def+1 à unidade até o fim do mapa (máx. +10). Chance de ativação = Def.",
+  "elephant-rush": "[Cavalaria] Se a unidade for Elephant Rider, concede +1 uso aos Staggering Blows."
 }

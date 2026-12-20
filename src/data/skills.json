@@ -658,5 +658,9 @@
   "spirit-of-silver": {
     "name": "Spirit of Silver",
     "description": "After combat, grants Def+1 to unit until the end of the map. (Max +10) Trigger % = Def"
+  },
+  "elephant-rush": {
+    "name": "Elephant Rush",
+    "description": "[Cavalry] If unit is an elephant rider, grants +1 use to Staggering Blows."
   }
 }
