@@ -881,6 +881,20 @@
         "lck": 25,
         "cha": 35
       }
+    },
+    {
+      "id": "anna",
+      "growths": {
+        "hp": 35,
+        "str": 35,
+        "mag": 35,
+        "spd": 40,
+        "dex": 40,
+        "def": 30,
+        "res": 35,
+        "lck": 50,
+        "cha": 35
+      }
     }
   ],
   "classes": [

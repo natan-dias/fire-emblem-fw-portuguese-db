@@ -862,5 +862,21 @@
     },
     "beginner": "Gladiator",
     "specialty": "Brigand"
+  },
+  {
+    "id": "anna",
+    "level1": {
+      "hp": 22,
+      "str": 3,
+      "mag": 2,
+      "spd": 10,
+      "dex": 8,
+      "def": 4,
+      "res": 4,
+      "lck": 5,
+      "cha": 2
+    },
+    "beginner": "",
+    "specialty": ""
   }
 ]

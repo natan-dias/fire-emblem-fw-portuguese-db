@@ -38,6 +38,8 @@ Detalhes técnicos em [TECH_STACK.md](TECH_STACK.md).
 
 Dados e imagens baseados no [Fortune Weaver](https://fefw-planner-server.vercel.app).
 
+A **Anna** (recrutável na parte 3, versão 1.2.0 do jogo) ainda não está no Fortune Weaver; seus dados ficam em `src/data/manual-characters.json`, a partir da [Fire Emblem Wiki](https://fireemblemwiki.org/wiki/Anna_(Fortune%27s_Weave)) (CC BY-SA) e do [Yu Pha's Temple](https://yuphastemple.com/anna/). Ainda não há fonte para a classe Beginner/Specialty dela no Build nem para uma Habilidade Única.
+
 ## Aviso
 
 Este é um projeto de fãs, não oficial, e não é afiliado, patrocinado ou endossado pelos criadores de Fire Emblem: Fortune's Weave nem pelos detentores dos direitos da série Fire Emblem. Nomes, personagens, imagens e demais materiais do jogo pertencem aos seus respectivos donos.

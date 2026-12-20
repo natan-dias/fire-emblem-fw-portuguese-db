@@ -1,0 +1,56 @@
+[
+  {
+    "id": "anna",
+    "name": "Anna",
+    "portrait": "anna.png",
+    "personalSkill": {
+      "name": "Elephant Rush",
+      "description": "[Cavalry] If unit is an elephant rider, grants +1 use to Staggering Blows."
+    },
+    "uniqueSkills": [],
+    "whiteSpells": {
+      "D": ["spell_faith_heal"],
+      "C": ["spell_faith_nosferatu"],
+      "B": ["spell_faith_seraphim"],
+      "A": ["spell_faith_warp"]
+    },
+    "blackSpells": {
+      "D": ["spell_wind"],
+      "C": ["spell_blizzard"],
+      "B": ["spell_cutting_gale"],
+      "A": ["spell_ice_blade"]
+    },
+    "arts": {
+      "sword": { "D": ["art_sword_sunder"], "C": ["art_sword_rend_armor"], "B": ["art_sword_ripple_slash"], "A": ["art_sword_furious_strike"] },
+      "lance": { "D": ["art_lance_tempest_spear"], "C": ["art_lance_quick_thrust"], "B": ["art_lance_double_throw"], "A": ["art_lance_brilliant_strike"] },
+      "axe": { "D": ["art_axe_half_spike"], "C": ["art_axe_careful_attack"], "B": ["art_axe_spear_buster"], "A": ["art_axe_power_throw"] },
+      "bow": { "D": ["art_bow_vital_shot"], "C": ["art_bow_encloser"], "B": ["art_bow_shadow_arrow"], "A": ["art_bow_haphazard"] },
+      "brawl": { "D": ["art_brawl_mighty_fist"], "C": ["art_brawl_feint"], "B": ["art_brawl_jack_hit"], "A": ["art_brawl_spirit_blow"] },
+      "authority": {
+        "D": ["skill_authority_counter_snipers"],
+        "C": ["skill_authority_counter_mages"],
+        "B": ["skill_authority_counter_cavalry"],
+        "A": ["skill_authority_counter_fliers"],
+        "S": ["skill_authority_frontline_gambit"]
+      },
+      "infantry": {
+        "D": ["skill_infantry_evasion"],
+        "C": ["skill_infantry_dodge"],
+        "B": ["skill_infantry_evasion+"],
+        "S": ["skill_infantry_dodge+"]
+      },
+      "riding": {},
+      "armor": {
+        "D": ["skill_armor_narrow_defense"],
+        "C": ["skill_armor_armored_combat"],
+        "B": ["skill_armor_absolute_defense"],
+        "S": ["skill_armor_absolute_defense+"]
+      },
+      "flying": {}
+    },
+    "growths": { "hp": 35, "str": 35, "mag": 35, "spd": 40, "dex": 40, "def": 30, "res": 35, "lck": 50, "cha": 35 },
+    "level1": { "hp": 22, "str": 3, "mag": 2, "spd": 10, "dex": 8, "def": 4, "res": 4, "lck": 5, "cha": 2 },
+    "beginner": "",
+    "specialty": ""
+  }
+]
